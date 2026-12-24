@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WorldGPT · Geometry-Grounded Video Synthesis</title>
+<meta name="description" content="Explore how WorldGPT preserves fine input structure and scene appearance across revisits through interactive demos, dataset statistics, and benchmark results.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WorldGPT · Geometry-Grounded Video Synthesis">
+<meta property="og:description" content="Watch the WorldGPT overview and compare videos of scene revisits, text, hand motion and editing.">
+<meta property="og:url" content="https://manmantat.github.io/worldgpt-site/">
+<meta property="og:image" content="https://manmantat.github.io/worldgpt-site/media/worldgpt-cover.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="WorldGPT — From Geometry to Reality">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+<style>
+:root{--ink:#18232d;--muted:#697782;--paper:#f6f5f0;--accent:#df593c;--line:#dcded8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65,Arial,sans-serif;font-family:Arial,"Microsoft YaHei",sans-serif}button,a,input{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}nav{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:auto;padding:0 5%;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:800;letter-spacing:-.6px}.brand i{color:var(--accent);font-style:normal}nav .links{display:flex;gap:27px;font-size:13px}header{max-width:1400px;padding:95px 5% 60px;margin:auto}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:var(--accent)}h1{font-size:clamp(44px,6.5vw,88px);letter-spacing:-4px;line-height:1.08;max-width:1000px;margin:22px 0 26px}h1 em{font-style:normal;color:var(--accent)}.intro{max-width:650px;color:var(--muted);font-size:18px;line-height:1.8}.herofoot{display:flex;justify-content:space-between;align-items:end;margin-top:40px;gap:20px}.pill{display:inline-block;background:var(--ink);color:white;padding:13px 25px;border-radius:30px;font-size:13px}.hint{color:var(--muted);font-size:12px}.hero-media{max-width:1260px;margin:0 auto 80px;padding:0 20px}.featurecap{display:flex;justify-content:space-between;gap:20px;font-size:12px;margin-top:14px;color:var(--muted)}main{max-width:1400px;padding:0 5%;margin:auto}.section{padding:80px 0;border-top:1px solid var(--line);scroll-margin-top:20px}.heading{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:34px}h2{font-size:clamp(33px,4vw,54px);letter-spacing:-2px;line-height:1.2;margin:12px 0}.heading p{color:var(--muted);max-width:490px;margin:0;font-size:15px}.number{font-size:11px;color:var(--accent);letter-spacing:2px}.tabs{display:flex;gap:8px;margin:25px 0;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:24px;background:transparent;color:var(--muted);padding:8px 20px;font-size:13px}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 26px}.compare{position:relative;aspect-ratio:16/9;background:#192128;overflow:hidden;border-radius:14px;--split:50%}.compare video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;background:#192128}.compare video.ours{clip-path:inset(0 0 0 var(--split))}.divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fff;pointer-events:none}.knob{position:absolute;top:50%;left:var(--split);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:white;display:grid;place-items:center;color:#1a252e;font-size:20px;box-shadow:0 3px 20px #0004;pointer-events:none}.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.compare:focus-within{outline:3px solid var(--accent);outline-offset:4px}.label{position:absolute;top:15px;border-radius:5px;padding:4px 10px;background:#0d161dc2;color:white;font-size:10px;font-weight:700;letter-spacing:1px;pointer-events:none}.label.left{left:15px}.label.right{right:15px;background:var(--accent)}.cardfoot{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-top:14px}.cardfoot h3{font-size:15px;margin:0;line-height:1.5}.cardfoot small{font-size:11px;color:var(--muted)}.controls{display:flex;gap:6px}.controls button{border:1px solid var(--line);background:transparent;padding:4px 9px;border-radius:5px;font-size:11px;white-space:nowrap}.status{font-size:11px;color:var(--muted);margin-top:6px;min-height:18px}.empty{border:1px dashed #c8cdc8;padding:40px;border-radius:12px;color:var(--muted);font-size:14px}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:50px 0 80px}.principles h3{font-size:16px}.principles p{font-size:13px;color:var(--muted)}footer{padding:32px 5%;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;color:var(--muted)}@media(max-width:700px){nav .links{gap:12px;font-size:11px}h1{letter-spacing:-2px}.heading,.grid{grid-template-columns:1fr}.herofoot{align-items:start;flex-direction:column}header{padding-top:60px}.section{padding:55px 0}.principles{grid-template-columns:1fr;gap:12px}.featurecap{flex-direction:column}.hero-media{margin-bottom:40px}}
+body{font-size:16px;line-height:1.65}nav{position:absolute;top:0;left:0;right:0;z-index:5;height:64px;border:0;color:white;max-width:1250px}.brand{font-size:21px;letter-spacing:-.7px}nav .links{color:#ffffffbf}.cover{position:relative;max-width:none;margin:0;padding:0;height:100svh;min-height:660px;overflow:hidden;background:#07090b;color:white}.cover-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:3px}.cover-grid video,.cover-grid img{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0;background:#111}.cover-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.65)),linear-gradient(180deg,#0005,#0004 50%,#0008)}.cover-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 60px}.cover h1{font-size:clamp(72px,11vw,156px);font-weight:750;letter-spacing:-.065em;line-height:1;margin:0 0 28px;max-width:none}.cover .intro{color:#ffffffdf;font-size:clamp(17px,1.65vw,23px);font-weight:500;line-height:1.5;max-width:770px;margin:0}.cover-actions{display:flex;justify-content:center;gap:14px;margin-top:32px;flex-wrap:wrap}.cover-actions a{border-radius:40px;padding:12px 24px;font-size:15px;font-weight:600;border:1px solid #ffffff85}.cover-actions a:first-child{background:white;color:#111;border-color:white}.cover-scroll{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#ffffff9c;font-size:11px;letter-spacing:2px}.hero-media{padding-top:65px}.cover a:focus-visible,nav a:focus-visible{outline:2px solid white;outline-offset:6px}@media(max-width:700px){.cover-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}.cover{min-height:620px}.cover h1{font-size:clamp(65px,16vw,110px)}nav{padding:0 22px}.cover .intro{max-width:460px}.cover-actions a{font-size:13px;padding:11px 21px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.grid article{min-width:0}.compare{border-radius:12px}.knob{width:34px;height:34px;font-size:17px}.label{top:auto;bottom:12px;font-size:9px;padding:3px 8px}.cardfoot{margin-top:10px;gap:8px;flex-wrap:wrap}.cardfoot h3{font-size:13px;line-height:1.45}.cardfoot small{font-size:10px}.controls button{font-size:10px;padding:3px 7px}.status{font-size:10px;line-height:1.5;min-height:15px}.timeline{height:12px;margin:5px 0 0}.heading{grid-template-columns:1fr;gap:12px;max-width:820px;margin-bottom:30px}.heading p{max-width:760px}.section{padding:80px 0}.hero-media{display:none}.case-count{margin:0 0 22px;color:var(--muted);font-size:12px;letter-spacing:.04em}@media(min-width:1600px){main{max-width:1440px}}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.grid{grid-template-columns:1fr;gap:26px}.section{padding:50px 0}}
+
+.consistency-demo{display:grid;gap:30px;margin:30px 0 54px}.demo-case{background:#fff;border:1px solid #dcded8;border-radius:18px;padding:28px;box-shadow:0 10px 30px #18232d0c}.demo-head{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:18px}.demo-kicker{color:#b54832;font-size:12px;font-weight:800;letter-spacing:1.2px}.demo-head h3{font-size:26px;letter-spacing:-.6px;margin:6px 0}.demo-head p{margin:0;color:#5f6a72;font-size:15px;max-width:720px}.demo-tag{background:#eef2ee;color:#355046;border-radius:99px;padding:6px 12px;font-size:12px;white-space:nowrap}.demo-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.demo-method{border:1px solid #d9dfdc;border-radius:12px;overflow:hidden}.demo-method>header{padding:10px 14px;margin:0;background:#25323a;color:white;font-size:14px;font-weight:700;max-width:none}.demo-method.ours>header{background:#276750}.demo-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#d9dfdc}.demo-frame{position:relative;background:#152127;aspect-ratio:16/9;overflow:hidden}.demo-frame img{display:block;width:100%;height:100%;object-fit:cover}.demo-frame .frame-label{position:absolute;top:8px;left:8px;background:#14202bcf;color:#fff;padding:4px 7px;border-radius:4px;font-size:12px;line-height:1.2}.demo-frame .mark{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:3px solid #f0523b;border-radius:7px;box-shadow:0 0 0 2px #fff9,inset 0 0 0 1px #fff9;pointer-events:none}.demo-method.ours .mark{border-color:#54e3a2}.demo-note{font-size:14px;line-height:1.55;padding:11px 14px;margin:0;color:#34434a}.demo-video{margin-top:14px}.demo-video summary{cursor:pointer;color:#b54832;font-size:13px;font-weight:700}.demo-video video{display:block;width:100%;margin-top:10px;border-radius:8px;background:#152127}.demo-caveat{font-size:13px;color:#66727a;margin:16px 0 0}.demo-more{margin:24px 0 8px;padding-top:20px;border-top:1px solid #dcded8;font-size:18px}.demo-route .demo-pair{grid-template-columns:1fr 1fr}@media(max-width:850px){.demo-cols{grid-template-columns:1fr}.demo-case{padding:18px}.demo-head{display:block}.demo-tag{display:inline-block;margin-top:10px}}@media(max-width:520px){.demo-pair{grid-template-columns:1fr}.demo-frame{aspect-ratio:16/9}}
+
+#finger .status[hidden],#text .status[hidden],#consistency .status[hidden],#editing .status[hidden]{display:none!important}
+
+.compare .key-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#192128;pointer-events:none}
+.compare .key-preview.ours{clip-path:inset(0 0 0 var(--split))}
+.compare .key-preview[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="worldgpt.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#dataset">Skip to research content</a>
+<div class="research-top">
+  <nav class="research-nav cover-wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span class="brand-facets"></span><span class="brand-texture"></span></span>WorldGPT</a>
+    <div class="links"><a href="#dataset">Dataset</a><a href="#benchmark">Results</a><a href="#gallery">Gallery</a></div>
+  </nav>
+  <header class="research-hero cover-wrap">
+    <div class="hero-copy">
+      <h1><span class="hero-name">WorldGPT</span> <span class="hero-paper-title">Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</span></h1>
+      <div class="hero-links"><a class="primary-cta" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="hero-media-column">
+      <div class="hero-film" id="method">
+        <video id="project-film" controls playsinline preload="none" width="1920" height="1080"
+               poster="media/worldgpt-cover.webp" src="media/worldgpt-overview.mp4"
+               aria-label="WorldGPT project video, From Geometry to Reality">
+          <a href="media/worldgpt-overview.mp4">Watch the WorldGPT project video</a>
+        </video>
+        <button class="hero-play" type="button" aria-controls="project-film" aria-label="Play the WorldGPT project video, 1 minute 20 seconds" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.8a1 1 0 0 1 1.54-.84l11.2 7.2a1 1 0 0 1 0 1.68l-11.2 7.2A1 1 0 0 1 7 19.2Z"/></svg>
+          <span aria-hidden="true">1:20</span>
+        </button>
+      </div>
+      <div class="hero-resources" role="group" aria-label="Project resources">
+        <a class="hero-resource" id="worldgpt-dataset" href="https://huggingface.co/datasets/manmanjiangTAT/WorldGPT-Dataset" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face (opens in a new tab)">
+          <svg class="hero-dataset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <ellipse cx="12" cy="5" rx="8.5" ry="3"/>
+            <path d="M3.5 5v14a8.5 3 0 0 0 17 0V5M3.5 12a8.5 3 0 0 0 17 0"/>
+          </svg>
+          Dataset
+        </a>
+        <a class="hero-resource" id="worldgpt-arxiv" role="link" aria-disabled="true">
+          <svg class="hero-paper-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V9l-6-6Z"/>
+            <path d="M13 3v6h6M8.5 13h7M8.5 16.5h7"/>
+          </svg>
+          arXiv
+        </a>
+        <a class="hero-resource" id="worldgpt-code" href="https://github.com/manmanTAT/worldgpt" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub (opens in a new tab)"><svg class="hero-code-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>Code</a>
+        <a class="hero-resource" id="worldgpt-model" href="https://huggingface.co/manmanjiangTAT/WorldGPT" target="_blank" rel="noopener noreferrer" aria-label="Private WorldGPT model on Hugging Face (opens in a new tab)" title="Private model · Sign in with an authorized Hugging Face account"><span class="hero-model-icon" aria-hidden="true"></span>Model</a>
+      </div>
+    </div>
+  </header>
+  <div class="hero-dataset cover-wrap" role="group" aria-label="Explore the dataset">
+    <a href="#dataset"><strong>24,030</strong><span>Total examples</span><i aria-hidden="true">↘</i></a>
+    <a href="#dataset"><strong>8,920</strong><span>Consistency pairs</span><i aria-hidden="true">↘</i></a>
+    <a href="#dataset-tab-text"><strong>5,110</strong><span>Text clips</span><i aria-hidden="true">↘</i></a>
+    <div><strong>10,000</strong><span>Hand clips</span></div>
+  </div>
+</div>
+
+<main class="research-main">
+  <section id="dataset" class="research-section dataset-statistics" aria-labelledby="dataset-heading">
+    <div id="dataset-tab-text">
+      <h2 class="section-title" id="dataset-heading">Dataset Statistics</h2>
+    </div>
+    <div class="dataset-counts" role="group" aria-label="Dataset counts">
+      <div><strong>24,030</strong><span>Total examples</span></div>
+      <div><strong>8,920</strong><span>Consistency pairs</span></div>
+      <div><strong>5,110</strong><span>Text clips</span></div>
+      <div><strong>10,000</strong><span>Hand clips</span></div>
+    </div>
+
+    <div class="statistics-grid">
+      <div class="statistics-overview">
+        <div class="distribution-wheel">
+          <canvas id="trajectory-ring" role="img" aria-label="Dataset hierarchy. Consistency splits into static and dynamic categories. Text splits into scene categories. The outer ring shows individual scenes, objects and actions. Select a category in the chart or list to see its counts."></canvas>
+          <div class="distribution-tooltip" id="distribution-tooltip" aria-hidden="true" hidden></div>
+          <div class="distribution-center" aria-live="polite" aria-atomic="true"><strong id="distribution-count">8,920</strong><span id="distribution-unit">pairs</span></div>
+          <div class="dataset-sector-tabs" id="dataset-tabs" role="tablist" aria-label="Dataset views">
+            <button type="button" id="dataset-tab-trajectory" role="tab" data-dataset="trajectory" aria-controls="trajectory-chart" aria-selected="true" aria-label="Consistency">
+              <svg viewBox="0 0 40 100" aria-hidden="true" focusable="false">
+                <defs><path id="consistency-label-arc" d="M -44 -15 A 65 65 0 0 1 -44 115"/></defs>
+                <text><textPath href="#consistency-label-arc" startOffset="50%" text-anchor="middle">Consistency</textPath></text>
+              </svg>
+            </button>
+            <button type="button" id="dataset-text-tab" role="tab" data-dataset="text" aria-controls="text-chart" aria-selected="false" tabindex="-1" aria-label="Text">
+              <svg viewBox="0 0 40 100" aria-hidden="true" focusable="false">
+                <defs><path id="text-label-arc" d="M 80 115 A 65 65 0 0 1 80 -15"/></defs>
+                <text><textPath href="#text-label-arc" startOffset="50%" text-anchor="middle">Text</textPath></text>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="trajectory-legend" class="statistics-legend" role="group" aria-label="Shares of consistency pairs by scene category"></div>
+      </div>
+      <div class="statistics-panels">
+        <div id="trajectory-chart" class="statistics-breakdown" role="tabpanel" aria-labelledby="dataset-tab-trajectory" tabindex="0">
+          <div class="statistics-toolbar">
+            <h3 id="trajectory-breakdown-title">Trajectory pairs by category</h3>
+            <div class="statistics-filters" id="trajectory-filter" role="group" aria-label="Trajectory type">
+              <button type="button" data-trajectory-scope="all" aria-pressed="true">All</button>
+              <button type="button" data-trajectory-scope="static" aria-pressed="false">Static</button>
+              <button type="button" data-trajectory-scope="dynamic" aria-pressed="false">Dynamic</button>
+            </div>
+          </div>
+          <button type="button" class="statistics-back" id="trajectory-back" hidden>← Back to categories</button>
+          <div id="trajectory-bars" class="distribution-bars" role="group" aria-label="Trajectory counts by category"></div>
+          <div id="trajectory-detail" class="statistics-detail" aria-live="polite"></div>
+        </div>
+
+        <div id="text-chart" class="statistics-breakdown" role="tabpanel" aria-labelledby="dataset-text-tab" tabindex="0" hidden>
+          <div class="statistics-toolbar">
+            <h3 id="text-breakdown-title">Text clips by category</h3>
+            <span id="text-scene-count"></span>
+          </div>
+          <button type="button" class="statistics-back" id="text-back" hidden>← Back to categories</button>
+          <div id="text-bars" class="distribution-bars" role="group" aria-label="Text clips by category"></div>
+          <div id="text-detail" class="statistics-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="benchmark" class="benchmark-band research-section" aria-labelledby="benchmark-heading">
+    <div class="wrap">
+      <div class="benchmark-heading">
+        <p class="research-kicker">Evaluation</p>
+        <h2 class="section-title" id="benchmark-heading">Benchmark Results</h2>
+      </div>
+      <dl class="benchmark-summary" aria-label="WorldGPT improvements over Wan">
+        <div><dt>Hand keypoint accuracy</dt><dd>+21.27 <abbr title="percentage points">pp</abbr></dd></div>
+        <div><dt>Text exact match</dt><dd>+10.35 <abbr title="percentage points">pp</abbr></dd></div>
+        <div><dt>Static cross-segment RGB error</dt><dd>−64.9<span>%</span></dd></div>
+      </dl>
+      <div class="benchmark-top">
+        <div class="method-picker" id="benchmark-picker" role="group" aria-label="Benchmark">
+          <button type="button" data-benchmark="fidelity" aria-pressed="true">Input fidelity</button>
+          <button type="button" data-benchmark="revisit" aria-pressed="false">Revisit consistency</button>
+        </div>
+        <label class="benchmark-select" id="benchmark-select-wrap"><span id="benchmark-select-label">Target</span><select id="benchmark-select"><option value="hand">Hands</option><option value="text">Text</option></select></label>
+      </div>
+      <div id="benchmark-panel" class="benchmark-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="case-library" aria-labelledby="gallery-heading">
+    <div class="gallery-intro">
+      <div class="gallery-heading">
+        <p class="research-kicker">Case library</p>
+        <h2 class="section-title" id="gallery-heading">Explore more results</h2>
+      </div>
+      <div class="gallery-jumps" role="navigation" aria-label="Jump to result examples">
+        <a href="#consistency">Consistency ↓</a><a href="#text">Text ↓</a><a href="#finger">Hands ↓</a><a href="#editing">Editing ↓</a>
+      </div>
+    </div>
+
+    <section class="case-section" id="consistency" aria-labelledby="case-revisits-heading">
+      <div class="case-heading">
+        <p class="research-kicker">Visual consistency</p>
+        <h3 id="case-revisits-heading">Views change. Scene memory stays.</h3>
+      </div>
+      <div id="consistency-curated">
+        <section class="case-group" id="self-dynamic">
+          <h4>Self · Dynamic scenes</h4>
+          <div class="grid" data-group="self" data-scene="dynamic"></div>
+        </section>
+        <section class="case-group" id="self-static">
+          <h4>Self · Static scenes</h4>
+          <div class="grid" data-group="self" data-scene="static"></div>
+        </section>
+        <section class="case-group" id="cross-dynamic">
+          <h4>Cross · Dynamic scenes</h4>
+          <div class="cross-layout" data-group="cross" data-scene="dynamic"></div>
+        </section>
+        <section class="case-group" id="cross-static">
+          <h4>Cross · Static scenes</h4>
+          <div class="cross-layout" data-group="cross" data-scene="static"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="case-section" id="text" aria-labelledby="case-text-heading">
+      <div class="case-heading">
+        <p class="research-kicker">Text fidelity</p>
+        <h3 id="case-text-heading">Text in motion. Details stay legible.</h3>
+      </div>
+      <div class="grid" data-category="text"></div>
+    </section>
+
+    <section class="case-section" id="finger" aria-labelledby="case-hands-heading">
+      <div class="case-heading">
+        <p class="research-kicker">Hand structure</p>
+        <h3 id="case-hands-heading">Hands in motion. Structure stays clear.</h3>
+      </div>
+      <div class="grid" data-category="finger"></div>
+    </section>
+
+    <section class="case-section" id="editing" aria-labelledby="case-editing-heading">
+      <div class="case-heading">
+        <p class="research-kicker">Targeted editing</p>
+        <h3 id="case-editing-heading">Edit the target. Preserve the scene.</h3>
+      </div>
+      <section class="case-group" id="text-edit">
+        <h4>Text editing</h4>
+        <div class="grid" data-category="editing" data-group="text-edit"></div>
+      </section>
+      <section class="case-group" id="object-edit">
+        <h4>Object editing</h4>
+        <div class="object-layout" data-category="editing" data-group="object-edit"></div>
+      </section>
+    </section>
+  </section>
+</main>
+<script>
+window.SHOWCASE_DATA = [
+  {
+    "id": "finger-0256",
+    "category": "finger",
+    "title": "Hand gestures",
+    "subtitle": "Case 0256 · Compare fused fingertips and distorted contours as the left hand touches the table.",
+    "observation": "Compare fused fingertips and distorted contours as the left hand touches the table.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0256-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0256-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0256-ours.mp4",
+    "oursPoster": "media/finger-0256-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0456",
+    "category": "finger",
+    "title": "Sponge and cup",
+    "subtitle": "Case 0456 · Original merges the hand into a column inside the cup; Ours retains bent fingers.",
+    "observation": "Original merges the hand into a column inside the cup; Ours retains bent fingers.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0456-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0456-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0456-ours.mp4",
+    "oursPoster": "media/finger-0456-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0154",
+    "category": "finger",
+    "title": "Ring and fist",
+    "subtitle": "Case 0154 · Compare the swollen finger contours and fist shape as the left hand rises.",
+    "observation": "Compare the swollen finger contours and fist shape as the left hand rises.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0154-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0154-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0154-ours.mp4",
+    "oursPoster": "media/finger-0154-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0546",
+    "category": "finger",
+    "title": "Magnetic tile assembly",
+    "subtitle": "Case 0546 · Compare finger length and palm proportions as both hands open.",
+    "observation": "Compare finger length and palm proportions as both hands open.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0546-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0546-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0546-ours.mp4",
+    "oursPoster": "media/finger-0546-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0835",
+    "category": "finger",
+    "title": "Pinching a ring",
+    "subtitle": "Case 0835 · Original has an elongated index finger and stiff joints; Ours has more natural proportions.",
+    "observation": "Original has an elongated index finger and stiff joints; Ours has more natural proportions.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 64,
+    "original": "media/finger-0835-original.mp4",
+    "keyTime": 4.0,
+    "originalPoster": "media/finger-0835-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0835-ours.mp4",
+    "oursPoster": "media/finger-0835-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0047",
+    "category": "finger",
+    "title": "Grasping a knotted cord",
+    "subtitle": "Case 0047 · Original shows extra loop-shaped fingertips near the right palm.",
+    "observation": "Original shows extra loop-shaped fingertips near the right palm.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0047-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0047-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0047-ours.mp4",
+    "oursPoster": "media/finger-0047-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0202",
+    "category": "finger",
+    "title": "Grasping building blocks",
+    "subtitle": "Case 0202 · Compare the abnormally elongated fingers reaching across the blocks.",
+    "observation": "Compare the abnormally elongated fingers reaching across the blocks.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0202-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0202-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0202-ours.mp4",
+    "oursPoster": "media/finger-0202-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0357",
+    "category": "finger",
+    "title": "Page-turning gesture",
+    "subtitle": "Case 0357 · Compare unusual fingertip branching and finger length.",
+    "observation": "Compare unusual fingertip branching and finger length.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0357-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0357-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0357-ours.mp4",
+    "oursPoster": "media/finger-0357-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0500",
+    "category": "finger",
+    "title": "Building with magnetic tiles",
+    "subtitle": "Case 0500 · Compare finger separation and extra contours on the left hand.",
+    "observation": "Compare finger separation and extra contours on the left hand.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0500-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0500-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0500-ours.mp4",
+    "oursPoster": "media/finger-0500-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0979",
+    "category": "finger",
+    "title": "Picking up a sponge",
+    "subtitle": "Case 0979 · Original shows clustered extra joints beside the right palm; Ours has clearer fingers.",
+    "observation": "Original shows clustered extra joints beside the right palm; Ours has clearer fingers.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0979-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0979-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0979-ours.mp4",
+    "oursPoster": "media/finger-0979-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0566",
+    "category": "finger",
+    "title": "Cleaning a plate with a sponge",
+    "subtitle": "Case 0566 · Compare elongated fingers and hand proportions around the sponge.",
+    "observation": "Compare elongated fingers and hand proportions around the sponge.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 64,
+    "original": "media/finger-0566-original.mp4",
+    "keyTime": 4.0,
+    "originalPoster": "media/finger-0566-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0566-ours.mp4",
+    "oursPoster": "media/finger-0566-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0061",
+    "category": "finger",
+    "title": "Picking up wooden blocks",
+    "subtitle": "Case 0061 · Compare the rigid, splayed fingertips with the curved grasp.",
+    "observation": "Compare the rigid, splayed fingertips with the curved grasp.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0061-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0061-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0061-ours.mp4",
+    "oursPoster": "media/finger-0061-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0605",
+    "category": "finger",
+    "title": "Handling cleaning supplies",
+    "subtitle": "Case 0605 · Compare fused fingertips and the grasp around the sponge.",
+    "observation": "Compare fused fingertips and the grasp around the sponge.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0605-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0605-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0605-ours.mp4",
+    "oursPoster": "media/finger-0605-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0719",
+    "category": "finger",
+    "title": "Wiping with a sponge",
+    "subtitle": "Case 0719 · Compare finger count and length as the left hand opens.",
+    "observation": "Compare finger count and length as the left hand opens.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0719-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0719-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0719-ours.mp4",
+    "oursPoster": "media/finger-0719-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0721",
+    "category": "finger",
+    "title": "Turning a page",
+    "subtitle": "Case 0721 · Original has elongated fingers; Ours has more balanced hand proportions.",
+    "observation": "Original has elongated fingers; Ours has more balanced hand proportions.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0721-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0721-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0721-ours.mp4",
+    "oursPoster": "media/finger-0721-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0737",
+    "category": "finger",
+    "title": "Arranging magnetic tiles",
+    "subtitle": "Case 0737 · Compare finger length and contours as the hand rests on the tiles.",
+    "observation": "Compare finger length and contours as the hand rests on the tiles.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0737-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0737-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0737-ours.mp4",
+    "oursPoster": "media/finger-0737-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0393",
+    "category": "finger",
+    "title": "Hollow magnetic tiles",
+    "subtitle": "Case 0393 · Compare fingertips and the thumb as the left hand opens.",
+    "observation": "Compare fingertips and the thumb as the left hand opens.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 40,
+    "original": "media/finger-0393-original.mp4",
+    "keyTime": 2.5,
+    "originalPoster": "media/finger-0393-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0393-ours.mp4",
+    "oursPoster": "media/finger-0393-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "finger-0414",
+    "category": "finger",
+    "title": "Holding a crayon",
+    "subtitle": "Case 0414 · Original shows fused, pointed fingers around the grip; Ours has a clearer hand outline.",
+    "observation": "Original shows fused, pointed fingers around the grip; Ours has a clearer hand outline.",
+    "reviewFrames": [
+      16,
+      40,
+      64
+    ],
+    "keyFrame": 64,
+    "original": "media/finger-0414-original.mp4",
+    "keyTime": 4.0,
+    "originalPoster": "media/finger-0414-original.jpg",
+    "originalFrames": 81,
+    "ours": "media/finger-0414-ours.mp4",
+    "oursPoster": "media/finger-0414-ours.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "text-0144_0002",
+    "category": "text",
+    "scene": "0144",
+    "title": "Bus stop · Route information",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 44,
+    "reviewFrames": [
+      24,
+      40,
+      48,
+      56,
+      64,
+      72
+    ],
+    "original": "media/text-0144_0002-original.mp4",
+    "keyTime": 2.75,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0144_0002-original-key-f44.jpg",
+    "ours": "media/text-0144_0002-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0144_0002-ours-key-f44.jpg"
+  },
+  {
+    "id": "text-0139_0004",
+    "category": "text",
+    "scene": "0139",
+    "title": "Qingfeng Barbershop · Price board",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 59,
+    "reviewFrames": [
+      24,
+      40,
+      48,
+      56,
+      59,
+      64,
+      72,
+      80
+    ],
+    "original": "media/text-0139_0004-original.mp4",
+    "keyTime": 3.6875,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0139_0004-original-key-f59.jpg",
+    "ours": "media/text-0139_0004-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0139_0004-ours-key-f59.jpg"
+  },
+  {
+    "id": "text-0145_0002",
+    "category": "text",
+    "scene": "0145",
+    "title": "Tingyu Health Service Station · Entrance sign",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 12,
+    "reviewFrames": [
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      72
+    ],
+    "original": "media/text-0145_0002-original.mp4",
+    "keyTime": 0.75,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0145_0002-original-key-f12.jpg",
+    "ours": "media/text-0145_0002-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0145_0002-ours-key-f12.jpg"
+  },
+  {
+    "id": "text-0135_0051",
+    "category": "text",
+    "scene": "0135",
+    "title": "Maixiang Bakery · Product information",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 72,
+    "reviewFrames": [
+      8,
+      24,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80
+    ],
+    "original": "media/text-0135_0051-original.mp4",
+    "keyTime": 4.5,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0135_0051-original-key-f72.jpg",
+    "ours": "media/text-0135_0051-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0135_0051-ours-key-f72.jpg"
+  },
+  {
+    "id": "text-0143_0015",
+    "category": "text",
+    "scene": "0143",
+    "title": "School · Safety notice",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 70,
+    "reviewFrames": [
+      24,
+      40,
+      48,
+      56,
+      64,
+      72
+    ],
+    "original": "media/text-0143_0015-original.mp4",
+    "keyTime": 4.375,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0143_0015-original-key-f70.jpg",
+    "ours": "media/text-0143_0015-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0143_0015-ours-key-f70.jpg"
+  },
+  {
+    "id": "text-0040_0026",
+    "category": "text",
+    "scene": "0040",
+    "title": "Classroom · Course schedule",
+    "subtitle": "Full paired videos",
+    "observation": "Compare character shapes, strokes, and legibility",
+    "keyFrame": 45,
+    "reviewFrames": [
+      24,
+      40,
+      48,
+      56,
+      64,
+      72
+    ],
+    "original": "media/text-0040_0026-original.mp4",
+    "keyTime": 2.8125,
+    "originalFrames": 81,
+    "originalPoster": "media/text-0040_0026-original-key-f45.jpg",
+    "ours": "media/text-0040_0026-ours.mp4",
+    "oursFrames": 81,
+    "oursPoster": "media/text-0040_0026-ours-key-f45.jpg"
+  },
+  {
+    "id": "text-0106_0035",
+    "category": "text",
+    "title": "Convenience store · Shop sign",
+    "subtitle": "Full paired videos",
+    "keyTime": 4.875,
+    "observation": "Compare character shapes, strokes, and legibility",
+    "original": "media/text-0106_0035-original.mp4",
+    "originalPoster": "media/text-0106_0035-original-key-f78.jpg",
+    "ours": "media/text-0106_0035-ours.mp4",
+    "oursPoster": "media/text-0106_0035-ours-key-f78.jpg",
+    "keyFrame": 78
+  },
+  {
+    "id": "text-0001_0010",
+    "category": "text",
+    "title": "Qiushi noodle shop · Storefront sign",
+    "subtitle": "Full paired videos",
+    "keyTime": 5.0,
+    "observation": "Compare character shapes, strokes, and legibility",
+    "original": "media/text-0001_0010-original.mp4",
+    "originalPoster": "media/text-0001_0010-original-key-f80.jpg",
+    "ours": "media/text-0001_0010-ours.mp4",
+    "oursPoster": "media/text-0001_0010-ours-key-f80.jpg",
+    "keyFrame": 80,
+    "scene": "0001",
+    "originalFrames": 81,
+    "oursFrames": 81
+  },
+  {
+    "id": "text-0140_0003",
+    "category": "text",
+    "scene": "0140",
+    "title": "Park notice board · Seasonal sign",
+    "subtitle": "Training example · Full paired videos",
+    "observation": "Compare the sign text and extra lettering in the blank area",
+    "keyFrame": 80,
+    "keyTime": 5.0,
+    "reviewFrames": [
+      24,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80
+    ],
+    "original": "media/text-0140_0003-original.mp4",
+    "originalPoster": "media/text-0140_0003-original-key-f80.jpg",
+    "originalFrames": 81,
+    "ours": "media/text-0140_0003-ours.mp4",
+    "oursPoster": "media/text-0140_0003-ours-key-f80.jpg",
+    "oursFrames": 81
+  },
+  {
+    "id": "text-edit-0003_0013",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Fruit stall sign: Pingchuan Fresh Fruit → Qingshi Fresh Fruit",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Fruit stall sign: Pingchuan Fresh Fruit → Qingshi Fresh Fruit",
+    "original": "media/text-edit-0003_0013-cross-no-first-frame-appearance.mp4",
+    "originalPoster": "media/text-edit-0003_0013-cross-no-first-frame-appearance.jpg",
+    "ours": "media/text-edit-0003_0013-cross-no-first-frame-edited.mp4",
+    "oursPoster": "media/text-edit-0003_0013-cross-no-first-frame-edited.jpg"
+  },
+  {
+    "id": "text-edit-0002_0002",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Hardware store sign: Heguang Hardware → Tingyu Hardware",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Hardware store sign: Heguang Hardware → Tingyu Hardware",
+    "original": "media/text-edit-0002_0002-cross-no-first-frame-appearance.mp4",
+    "originalPoster": "media/text-edit-0002_0002-cross-no-first-frame-appearance.jpg",
+    "ours": "media/text-edit-0002_0002-cross-no-first-frame-edited.mp4",
+    "oursPoster": "media/text-edit-0002_0002-cross-no-first-frame-edited.jpg"
+  },
+  {
+    "id": "text-edit-gt-0001_0050",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Street noodle shop",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Street noodle shop",
+    "original": "media/text-edit-0001_0050-left.mp4",
+    "originalPoster": "media/text-edit-0001_0050-left.jpg",
+    "ours": "media/text-edit-0001_0050-right.mp4",
+    "oursPoster": "media/text-edit-0001_0050-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0137_0050",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Print workshop",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Print workshop",
+    "original": "media/text-edit-0137_0050-left.mp4",
+    "originalPoster": "media/text-edit-0137_0050-left.jpg",
+    "ours": "media/text-edit-0137_0050-right.mp4",
+    "oursPoster": "media/text-edit-0137_0050-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0106_0015",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Convenience store",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Convenience store",
+    "original": "media/text-edit-0106_0015-left.mp4",
+    "originalPoster": "media/text-edit-0106_0015-left.jpg",
+    "ours": "media/text-edit-0106_0015-right.mp4",
+    "oursPoster": "media/text-edit-0106_0015-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0107_0036",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Pharmacy",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Pharmacy",
+    "original": "media/text-edit-0107_0036-left.mp4",
+    "originalPoster": "media/text-edit-0107_0036-left.jpg",
+    "ours": "media/text-edit-0107_0036-right.mp4",
+    "oursPoster": "media/text-edit-0107_0036-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0134_0047",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Antique shop",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Antique shop",
+    "original": "media/text-edit-0134_0047-left.mp4",
+    "originalPoster": "media/text-edit-0134_0047-left.jpg",
+    "ours": "media/text-edit-0134_0047-right.mp4",
+    "oursPoster": "media/text-edit-0134_0047-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0108_0033",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Barbershop",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Barbershop",
+    "original": "media/text-edit-0108_0033-left.mp4",
+    "originalPoster": "media/text-edit-0108_0033-left.jpg",
+    "ours": "media/text-edit-0108_0033-right.mp4",
+    "oursPoster": "media/text-edit-0108_0033-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0110_0029",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Print and copy shop",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Print and copy shop",
+    "original": "media/text-edit-0110_0029-left.mp4",
+    "originalPoster": "media/text-edit-0110_0029-left.jpg",
+    "ours": "media/text-edit-0110_0029-right.mp4",
+    "oursPoster": "media/text-edit-0110_0029-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0124_0050",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Exhibition hall",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Exhibition hall",
+    "original": "media/text-edit-0124_0050-left.mp4",
+    "originalPoster": "media/text-edit-0124_0050-left.jpg",
+    "ours": "media/text-edit-0124_0050-right.mp4",
+    "oursPoster": "media/text-edit-0124_0050-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0122_0040",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Community clinic",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Community clinic",
+    "original": "media/text-edit-0122_0040-left.mp4",
+    "originalPoster": "media/text-edit-0122_0040-left.jpg",
+    "ours": "media/text-edit-0122_0040-right.mp4",
+    "oursPoster": "media/text-edit-0122_0040-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0120_0022",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Photography gallery",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Photography gallery",
+    "original": "media/text-edit-0120_0022-left.mp4",
+    "originalPoster": "media/text-edit-0120_0022-left.jpg",
+    "ours": "media/text-edit-0120_0022-right.mp4",
+    "oursPoster": "media/text-edit-0120_0022-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0121_0044",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Gym",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Gym",
+    "original": "media/text-edit-0121_0044-left.mp4",
+    "originalPoster": "media/text-edit-0121_0044-left.jpg",
+    "ours": "media/text-edit-0121_0044-right.mp4",
+    "oursPoster": "media/text-edit-0121_0044-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0138_0050",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Print studio",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Print studio",
+    "original": "media/text-edit-0138_0050-left.mp4",
+    "originalPoster": "media/text-edit-0138_0050-left.jpg",
+    "ours": "media/text-edit-0138_0050-right.mp4",
+    "oursPoster": "media/text-edit-0138_0050-right.jpg"
+  },
+  {
+    "id": "text-edit-gt-0117_0046",
+    "category": "editing",
+    "group": "text-edit",
+    "title": "Underground parking",
+    "subtitle": "Appearance ↔ Edited · Full paired videos",
+    "leftLabel": "APPEARANCE",
+    "rightLabel": "EDITED",
+    "keyTime": 2.5,
+    "observation": "Underground parking",
+    "original": "media/text-edit-0117_0046-left.mp4",
+    "originalPoster": "media/text-edit-0117_0046-left.jpg",
+    "ours": "media/text-edit-0117_0046-right.mp4",
+    "oursPoster": "media/text-edit-0117_0046-right.jpg"
+  },
+  {
+    "id": "object-attic-recolor",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "attic",
+    "sceneTitle": "Attic · Heirloom cabinet",
+    "title": "Recolor",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Change the target color while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Recolor",
+    "original": "media/object-attic-original.mp4",
+    "originalPoster": "media/object-attic-original.jpg",
+    "ours": "media/object-attic-recolor.mp4",
+    "oursPoster": "media/object-attic-recolor.jpg"
+  },
+  {
+    "id": "object-attic-replace",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "attic",
+    "sceneTitle": "Attic · Heirloom cabinet",
+    "title": "Replace",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Replace the target object while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Replace",
+    "original": "media/object-attic-original.mp4",
+    "originalPoster": "media/object-attic-original.jpg",
+    "ours": "media/object-attic-replace.mp4",
+    "oursPoster": "media/object-attic-replace.jpg"
+  },
+  {
+    "id": "object-attic-delete",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "attic",
+    "sceneTitle": "Attic · Heirloom cabinet",
+    "title": "Remove",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Remove the target to reveal the scene behind it",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Remove",
+    "original": "media/object-attic-original.mp4",
+    "originalPoster": "media/object-attic-original.jpg",
+    "ours": "media/object-attic-delete.mp4",
+    "oursPoster": "media/object-attic-delete.jpg"
+  },
+  {
+    "id": "object-pub-recolor",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "pub",
+    "sceneTitle": "Pub · Booth seating",
+    "title": "Recolor",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Change the target color while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Recolor",
+    "original": "media/object-pub-original.mp4",
+    "originalPoster": "media/object-pub-original.jpg",
+    "ours": "media/object-pub-recolor.mp4",
+    "oursPoster": "media/object-pub-recolor.jpg"
+  },
+  {
+    "id": "object-pub-replace",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "pub",
+    "sceneTitle": "Pub · Booth seating",
+    "title": "Replace",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Replace the target object while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Replace",
+    "original": "media/object-pub-original.mp4",
+    "originalPoster": "media/object-pub-original.jpg",
+    "ours": "media/object-pub-replace.mp4",
+    "oursPoster": "media/object-pub-replace.jpg"
+  },
+  {
+    "id": "object-pub-delete",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "pub",
+    "sceneTitle": "Pub · Booth seating",
+    "title": "Remove",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "observation": "Remove the target to reveal the scene behind it",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Remove",
+    "original": "media/object-pub-original.mp4",
+    "originalPoster": "media/object-pub-original.jpg",
+    "ours": "media/object-pub-delete.mp4",
+    "oursPoster": "media/object-pub-delete.jpg"
+  },
+  {
+    "id": "object-bedroom_large-recolor",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "bedroom_large",
+    "sceneTitle": "Bedroom · Wardrobe",
+    "title": "Recolor",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Change the target color while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Recolor",
+    "original": "media/object-bedroom_large-original.mp4",
+    "originalPoster": "media/object-bedroom_large-original.jpg",
+    "ours": "media/object-bedroom_large-recolor.mp4",
+    "oursPoster": "media/object-bedroom_large-recolor.jpg"
+  },
+  {
+    "id": "object-bedroom_large-replace",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "bedroom_large",
+    "sceneTitle": "Bedroom · Wardrobe",
+    "title": "Replace",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Replace the target object while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Replace",
+    "original": "media/object-bedroom_large-original.mp4",
+    "originalPoster": "media/object-bedroom_large-original.jpg",
+    "ours": "media/object-bedroom_large-replace.mp4",
+    "oursPoster": "media/object-bedroom_large-replace.jpg"
+  },
+  {
+    "id": "object-bedroom_large-delete",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "bedroom_large",
+    "sceneTitle": "Bedroom · Wardrobe",
+    "title": "Remove",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Remove the target to reveal the scene behind it",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Remove",
+    "original": "media/object-bedroom_large-original.mp4",
+    "originalPoster": "media/object-bedroom_large-original.jpg",
+    "ours": "media/object-bedroom_large-delete.mp4",
+    "oursPoster": "media/object-bedroom_large-delete.jpg"
+  },
+  {
+    "id": "object-hotel_large-recolor",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "hotel_large",
+    "sceneTitle": "Hotel lobby · Reception desk",
+    "title": "Recolor",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 0.0,
+    "keyFrame": 0,
+    "observation": "Change the target color while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Recolor",
+    "original": "media/object-hotel_large-original.mp4",
+    "originalPoster": "media/object-hotel_large-original.jpg",
+    "ours": "media/object-hotel_large-recolor.mp4",
+    "oursPoster": "media/object-hotel_large-recolor.jpg"
+  },
+  {
+    "id": "object-hotel_large-replace",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "hotel_large",
+    "sceneTitle": "Hotel lobby · Reception desk",
+    "title": "Replace",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 0.0,
+    "keyFrame": 0,
+    "observation": "Replace the target object while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Replace",
+    "original": "media/object-hotel_large-original.mp4",
+    "originalPoster": "media/object-hotel_large-original.jpg",
+    "ours": "media/object-hotel_large-replace.mp4",
+    "oursPoster": "media/object-hotel_large-replace.jpg"
+  },
+  {
+    "id": "object-hotel_large-delete",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "hotel_large",
+    "sceneTitle": "Hotel lobby · Reception desk",
+    "title": "Remove",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 0.0,
+    "keyFrame": 0,
+    "observation": "Remove the target to reveal the scene behind it",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Remove",
+    "original": "media/object-hotel_large-original.mp4",
+    "originalPoster": "media/object-hotel_large-original.jpg",
+    "ours": "media/object-hotel_large-delete.mp4",
+    "oursPoster": "media/object-hotel_large-delete.jpg"
+  },
+  {
+    "id": "object-greenhouse_large-recolor",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "greenhouse_large",
+    "sceneTitle": "Greenhouse · Seedling rack",
+    "title": "Recolor",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Change the target color while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Recolor",
+    "original": "media/object-greenhouse_large-original.mp4",
+    "originalPoster": "media/object-greenhouse_large-original.jpg",
+    "ours": "media/object-greenhouse_large-recolor.mp4",
+    "oursPoster": "media/object-greenhouse_large-recolor.jpg"
+  },
+  {
+    "id": "object-greenhouse_large-replace",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "greenhouse_large",
+    "sceneTitle": "Greenhouse · Seedling rack",
+    "title": "Replace",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Replace the target object while preserving the surroundings",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Replace",
+    "original": "media/object-greenhouse_large-original.mp4",
+    "originalPoster": "media/object-greenhouse_large-original.jpg",
+    "ours": "media/object-greenhouse_large-replace.mp4",
+    "oursPoster": "media/object-greenhouse_large-replace.jpg"
+  },
+  {
+    "id": "object-greenhouse_large-delete",
+    "category": "editing",
+    "group": "object-edit",
+    "scene": "greenhouse_large",
+    "sceneTitle": "Greenhouse · Seedling rack",
+    "title": "Remove",
+    "subtitle": "Full moving-camera video · 81 frames / 16 fps",
+    "keyTime": 5.0,
+    "keyFrame": 80,
+    "observation": "Remove the target to reveal the scene behind it",
+    "leftLabel": "ORIGINAL",
+    "rightLabel": "Remove",
+    "original": "media/object-greenhouse_large-original.mp4",
+    "originalPoster": "media/object-greenhouse_large-original.jpg",
+    "ours": "media/object-greenhouse_large-delete.mp4",
+    "oursPoster": "media/object-greenhouse_large-delete.jpg"
+  }
+];
+</script><script>
+const entries=window.SHOWCASE_DATA||[];
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const handUI={"播放": "Play", "重播": "Replay", "关键帧": "Key frame", "放大": "Enlarge", "关闭 ×": "Close ×", "视频播放时间": "Video timeline", "拖动 ⇆ 比较局部细节": "Drag ⇆ to compare details", "同步播放 · Original / Ours": "Playing in sync · Original / Ours", "载入中…": "Loading…", "暂停": "Pause", "视频加载失败，请检查 media 文件是否完整。": "Unable to load the video. Check the media files.", "正在载入配对视频…": "Loading paired videos…", "视频无法加载，请确认素材路径。": "Unable to load the video. Check the file path.", "Original 与 Ours 分隔位置": "Original / Ours comparison position", "暂停在关键帧 ": "Pause at key frame ", " 秒": " seconds", "关键帧 ": "Key frame ", "完整视频 · 关键帧 ": "Full video · Key frame "};
+const caseAutoplayThreshold = .25;
+const casePlayback = new WeakMap();
+const visibleCaseVideos = new Set();
+let caseDialog = null;
+
+const caseVideoObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const playback = casePlayback.get(entry.target);
+    if (!playback) continue;
+    if (entry.intersectionRatio >= caseAutoplayThreshold) visibleCaseVideos.add(entry.target);
+    else visibleCaseVideos.delete(entry.target);
+    playback.sync(entry.isIntersecting);
+  }
+}, { threshold: [0, caseAutoplayThreshold] });
+
+// Keep nearby comparisons ready without retaining the entire gallery in memory.
+const caseBufferObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) casePlayback.get(entry.target)?.release();
+  }
+}, { rootMargin: '100% 0px' });
+
+function syncVisibleCaseVideos() {
+  for (const area of visibleCaseVideos) casePlayback.get(area).sync(true);
+}
+document.addEventListener('visibilitychange', syncVisibleCaseVideos);
+
+function prepareCaseVideo(video, signal) {
+  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return;
+  return new Promise((resolve, reject) => {
+    video.addEventListener('loadeddata', resolve, { once: true, signal });
+    video.addEventListener('error', () => reject(video.error), { once: true, signal });
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    video.preload = 'auto';
+    if (video.networkState === 0 || video.error) video.load();
+  });
+}
+
+function createCard(item, initialView = null){
+const ui=text=>['finger','text','consistency','editing'].includes(item.category)?(handUI[text]||text):text;
+const card = document.createElement('article');
+card.className = 'case-card';
+card.dataset.caseId = item.id;
+card.innerHTML = `
+  <div class="compare">
+    <video class="original" muted playsinline preload="none" src="${escapeHTML(item.original)}"></video>
+    <video class="ours" muted playsinline preload="none" src="${escapeHTML(item.ours)}"></video>
+    <span class="label left">${escapeHTML(item.leftLabel||'ORIGINAL')}</span>
+    <span class="label right">${escapeHTML(item.rightLabel||'OURS')}</span>
+    <div class="divider"></div><div class="knob" aria-hidden="true">⇆</div>
+    <input type="range" min="0" max="100" value="50" aria-label="${escapeHTML(item.title)}: ${ui("Original 与 Ours 分隔位置")}">
+  </div>
+  <input class="timeline" type="range" min="0" max="1000" value="0" aria-label="${ui("视频播放时间")}">
+  <div class="cardfoot">
+    ${item.group === 'cross' || item.group === 'object-edit' ? '<h6>' + escapeHTML(item.title) + '</h6>' : ''}
+    <div class="controls"><button type="button" class="play"><span class="play-label">${ui("播放")}</span><span class="play-width" aria-hidden="true">${ui("载入中…")}</span></button><button type="button" class="restart">${ui("重播")}</button></div>
+  </div>
+  <div class="status" aria-live="polite">${ui("拖动 ⇆ 比较局部细节")}</div>`;
+if(item.category==='finger'||item.category==='text'||item.group==='text-edit'||item.category==='consistency')card.querySelector('.status').hidden=true;
+const area=card.querySelector('.compare'),videos=[...card.querySelectorAll('video')],play=card.querySelector('.play'),status=card.querySelector('.status'),timeline=card.querySelector('.timeline');
+const playLabel = play.querySelector('.play-label');
+const split = area.querySelector('input');
+let active = false;
+let autoplay = initialView?.autoplay ?? true;
+let playRequest = null;
+let mediaPrepared = false;
+let resumeTime = initialView?.time ?? 0;
+const [original, ours] = videos;
+const keyPreviews=[];
+if(item.category==='text'){
+ ['original','ours'].forEach(side=>{const preview=document.createElement('img');preview.className='key-preview '+side;preview.loading='lazy';preview.src=item[side+'Poster'];preview.alt='';area.insertBefore(preview,area.querySelector('.label'));keyPreviews.push(preview)});
+}
+function setTimeline(value) {
+  timeline.value = value;
+  timeline.style.setProperty('--case-progress', `${timeline.valueAsNumber / Number(timeline.max) * 100}%`);
+}
+
+function showKeyPreview(visible) {
+  keyPreviews.forEach(preview => { preview.hidden = !visible; });
+  if (visible && keyPreviews.length && item.keyTime !== undefined) setTimeline(item.keyTime / 5.0625 * 1000);
+}
+function setSplit(value) {
+  split.value = value;
+  area.style.setProperty('--split', split.value + '%');
+}
+if (initialView) {
+  setSplit(initialView.split);
+  setTimeline(initialView.timeline);
+  status.textContent = initialView.status;
+}
+showKeyPreview(initialView?.keyPreview ?? true);
+
+if (item.keyTime !== undefined) {
+  const keyButton = document.createElement('button');
+  keyButton.textContent = ui('关键帧');
+  keyButton.setAttribute('aria-label', ui('暂停在关键帧 ') + item.keyTime.toFixed(2) + ui(' 秒'));
+  keyButton.onclick = () => {
+    pauseManually();
+    showKeyPreview(true);
+    videos.forEach(video => {
+      video.preload = 'auto';
+      if (video.networkState === 0) video.load();
+      video.currentTime = item.keyTime;
+    });
+    status.textContent = ui('关键帧 ') + item.keyTime.toFixed(2) + 's · ' + item.observation;
+  };
+  card.querySelector('.controls').append(keyButton);
+}
+
+if (!initialView) {
+  const expand = document.createElement('button');
+  expand.textContent = ui('放大');
+  expand.onclick = () => {
+    const dialog = document.createElement('dialog');
+    dialog.style.cssText = 'width:min(1200px,94vw);max-height:94vh;border:0;border-radius:16px;padding:24px;background:#f6f5f0;overflow:auto';
+    const close = document.createElement('button');
+    close.textContent = ui('关闭 ×');
+    close.style.cssText = 'float:right;border:0;background:transparent;padding:6px 12px;margin-bottom:12px';
+    close.onclick = () => dialog.close();
+    // Capture the comparison before opening the dialog pauses the gallery.
+    const expandedCard = createCard(item, {
+      autoplay,
+      time: original.currentTime,
+      split: split.value,
+      timeline: timeline.value,
+      keyPreview: keyPreviews.some(preview => !preview.hidden),
+      status: status.textContent,
+    });
+    dialog.append(close, expandedCard);
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => {
+      expandedCard.disposePlayback();
+      dialog.remove();
+      caseDialog = null;
+      syncVisibleCaseVideos();
+    }, { once: true });
+    dialog.showModal();
+    caseDialog = dialog;
+    syncVisibleCaseVideos();
+  };
+  card.querySelector('.controls').append(expand);
+}
+
+function pause() {
+  const request = playRequest;
+  playRequest = null;
+  request?.abort();
+  active = false;
+  videos.forEach(video => video.pause());
+  playLabel.textContent = ui('播放');
+  if (status.textContent === ui('同步播放 · Original / Ours')) status.textContent = ui('拖动 ⇆ 比较局部细节');
+}
+
+function pauseManually() {
+  autoplay = false;
+  pause();
+}
+
+async function start(fromBeginning = false) {
+  if (playRequest) return;
+  const request = new AbortController();
+  playRequest = request;
+  playLabel.textContent = ui('载入中…');
+  const timeout = setTimeout(() => request.abort(new Error('Video load timed out')), 20000);
+  try {
+    await Promise.all(videos.map(video => prepareCaseVideo(video, request.signal)));
+    if (playRequest !== request) return;
+    if (fromBeginning || original.ended || original.currentTime >= original.duration - .04) {
+      videos.forEach(video => { video.currentTime = 0; });
+    } else if (Math.abs(ours.currentTime - original.currentTime) > .08) {
+      ours.currentTime = original.currentTime;
+    }
+    await Promise.all(videos.map(video => video.play()));
+    if (playRequest !== request) return;
+    if (Math.abs(ours.currentTime - original.currentTime) > .08) ours.currentTime = original.currentTime;
+    showKeyPreview(false);
+    active = true;
+    playLabel.textContent = ui('暂停');
+    status.textContent = ui('同步播放 · Original / Ours');
+  } catch (error) {
+    if (playRequest !== request) return;
+    pauseManually();
+    status.textContent = error.name === 'NotAllowedError'
+      ? 'Press Play to start the videos.'
+      : ui('视频加载失败，请检查 media 文件是否完整。');
+  } finally {
+    clearTimeout(timeout);
+    request.abort();
+    if (playRequest === request) playRequest = null;
+  }
+}
+
+split.addEventListener('input', () => setSplit(split.value));
+play.onclick = () => {
+  if (active || playRequest) pauseManually();
+  else {
+    autoplay = true;
+    start();
+  }
+};
+card.querySelector('.restart').onclick = () => {
+  pause();
+  autoplay = true;
+  start(true);
+};
+timeline.oninput = () => {
+  setTimeline(timeline.valueAsNumber);
+  pauseManually();
+  showKeyPreview(false);
+  const duration = Math.min(original.duration, ours.duration);
+  if (Number.isFinite(duration)) videos.forEach(video => { video.currentTime = Number(timeline.value) / 1000 * duration; });
+};
+original.ontimeupdate = () => {
+  const duration = Math.min(original.duration, ours.duration);
+  if (duration > 0 && Number.isFinite(duration)) setTimeline(original.currentTime / duration * 1000);
+  if (active && !playRequest && !original.ended && Math.abs(original.currentTime - ours.currentTime) > .15) ours.currentTime = original.currentTime;
+};
+original.onended = () => { if (active) start(true); };
+videos.forEach(video => {
+  video.onloadedmetadata = () => {
+    if (resumeTime > 0 || initialView) video.currentTime = resumeTime;
+  };
+  video.onwaiting = () => { if (active) status.textContent = ui('正在载入配对视频…'); };
+  video.onplaying = () => { if (active) status.textContent = ui('同步播放 · Original / Ours'); };
+  video.onerror = () => {
+    pauseManually();
+    status.textContent = ui('视频无法加载，请确认素材路径。');
+  };
+});
+
+function sync(intersects) {
+  if (intersects && !mediaPrepared) {
+    mediaPrepared = true;
+    videos.forEach((video, index) => {
+      const side = index === 0 ? 'original' : 'ours';
+      if (!initialView || resumeTime === item.keyTime) video.poster = item[side + 'Poster'] || '';
+      if (video.preload === 'none') video.preload = initialView ? 'auto' : 'metadata';
+      if (!video.hasAttribute('src')) video.src = item[side];
+    });
+  }
+  const onScreen = visibleCaseVideos.has(area) && !document.hidden && (!caseDialog || caseDialog.contains(card));
+  if (onScreen) {
+    if (autoplay && !active && !playRequest) start();
+  } else if (active || playRequest) pause();
+}
+function release() {
+  if (!mediaPrepared) return;
+  pause();
+  if (original.readyState >= HTMLMediaElement.HAVE_METADATA) resumeTime = original.currentTime;
+  mediaPrepared = false;
+  videos.forEach(video => {
+    video.preload = 'none';
+    video.removeAttribute('src');
+    video.load();
+  });
+}
+casePlayback.set(area, { sync, release });
+caseVideoObserver.observe(area);
+caseBufferObserver.observe(area);
+card.disposePlayback = () => {
+  pause();
+  caseVideoObserver.unobserve(area);
+  caseBufferObserver.unobserve(area);
+  visibleCaseVideos.delete(area);
+  casePlayback.delete(area);
+};
+return card}
+function createImageCard(item){const card=document.createElement('article');card.className='case-card';card.innerHTML=`<div class="compare"><img style="position:absolute;width:100%;height:100%;object-fit:contain" src="${escapeHTML(item.original)}" alt="Before editing"><img style="position:absolute;width:100%;height:100%;object-fit:contain;clip-path:inset(0 0 0 var(--split))" src="${escapeHTML(item.ours)}" alt="After editing"><span class="label left">BEFORE EDIT</span><span class="label right">AFTER EDIT</span><div class="divider"></div><div class="knob" aria-hidden="true">⇆</div><input type="range" min="0" max="100" value="50" aria-label="Before / after comparison position"></div><div class="cardfoot"><div><h5>${escapeHTML(item.title)}</h5></div></div>`;card.querySelector('input').oninput=event=>card.querySelector('.compare').style.setProperty('--split',event.target.value+'%');return card}
+
+function addCaseCount(container, text) {
+  const count = document.createElement('p');
+  count.className = 'case-count';
+  count.textContent = text;
+  container.before(count);
+}
+
+function renderCases(container, items) {
+  const cross = container.dataset.group === 'cross';
+  const objectEdit = container.dataset.group === 'object-edit';
+  if (!cross && !objectEdit) {
+    addCaseCount(container, `${items.length} cases · Drag ⇆ to compare details`);
+    container.append(...items.map(item => item.kind === 'image' ? createImageCard(item) : createCard(item)));
+    return;
+  }
+
+  // Keep related routes or edits together as the number of columns changes.
+  const scenes = new Map();
+  for (const item of items) {
+    if (!scenes.has(item.scene)) scenes.set(item.scene, []);
+    scenes.get(item.scene).push(item);
+  }
+  addCaseCount(container, cross
+    ? `${scenes.size} scenes · Route A provides the reference. Route B shows the revisit.`
+    : `${scenes.size} scenes · Recolor, replace and remove`);
+
+  for (const scene of scenes.values()) {
+    const block = document.createElement('div');
+    block.className = cross ? 'cross-scene' : 'object-scene';
+    const heading = document.createElement('h5');
+    heading.textContent = scene[0].sceneTitle;
+    const grid = document.createElement('div');
+    grid.className = cross ? 'cross-pair' : 'grid';
+    grid.append(...scene.map(item => createCard(item)));
+    block.append(heading, grid);
+    container.append(block);
+  }
+}
+const consistencyCases=[{"id":"self-factory_courtyard_t12_v02","group":"self","scene":"factory_courtyard_t12_v02","title":"01 · Factory Courtyard","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-factory_courtyard_t12_v02-original_b.mp4","ours":"media/consistency-factory_courtyard_t12_v02-ours_self.mp4","originalPoster":"media/consistency-factory_courtyard_t12_v02-original_b.jpg","oursPoster":"media/consistency-factory_courtyard_t12_v02-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-street_cafe_square_t10_v02","group":"self","scene":"street_cafe_square_t10_v02","title":"02 · Street Cafe Square","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-street_cafe_square_t10_v02-original_b.mp4","ours":"media/consistency-street_cafe_square_t10_v02-ours_self.mp4","originalPoster":"media/consistency-street_cafe_square_t10_v02-original_b.jpg","oursPoster":"media/consistency-street_cafe_square_t10_v02-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-street_t02_v04","group":"self","scene":"street_t02_v04","title":"03 · Street","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-street_t02_v04-original_b.mp4","ours":"media/consistency-street_t02_v04-ours_self.mp4","originalPoster":"media/consistency-street_t02_v04-original_b.jpg","oursPoster":"media/consistency-street_t02_v04-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-military_depot_t22_v05","group":"self","scene":"military_depot_t22_v05","title":"04 · Military Depot","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-military_depot_t22_v05-original_b.mp4","ours":"media/consistency-military_depot_t22_v05-ours_self.mp4","originalPoster":"media/consistency-military_depot_t22_v05-original_b.jpg","oursPoster":"media/consistency-military_depot_t22_v05-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-hardware_store_t09_v02","group":"self","scene":"hardware_store_t09_v02","title":"05 · Hardware Store","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-hardware_store_t09_v02-original_b.mp4","ours":"media/consistency-hardware_store_t09_v02-ours_self.mp4","originalPoster":"media/consistency-hardware_store_t09_v02-original_b.jpg","oursPoster":"media/consistency-hardware_store_t09_v02-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-back_alley_t16","group":"self","scene":"back_alley_t16","title":"06 · Back Alley","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-back_alley_t16-original_b.mp4","ours":"media/consistency-back_alley_t16-ours_self.mp4","originalPoster":"media/consistency-back_alley_t16-original_b.jpg","oursPoster":"media/consistency-back_alley_t16-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-courtyard_garden_t09","group":"self","scene":"courtyard_garden_t09","title":"07 · Courtyard Garden","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-courtyard_garden_t09-original_b.mp4","ours":"media/consistency-courtyard_garden_t09-ours_self.mp4","originalPoster":"media/consistency-courtyard_garden_t09-original_b.jpg","oursPoster":"media/consistency-courtyard_garden_t09-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-auto_garage_t09_v04","group":"self","scene":"auto_garage_t09_v04","title":"08 · Auto Garage","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-auto_garage_t09_v04-original_b.mp4","ours":"media/consistency-auto_garage_t09_v04-ours_self.mp4","originalPoster":"media/consistency-auto_garage_t09_v04-original_b.jpg","oursPoster":"media/consistency-auto_garage_t09_v04-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-bakery_cafe_t29_v03","group":"self","scene":"bakery_cafe_t29_v03","title":"09 · Bakery Cafe","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-bakery_cafe_t29_v03-original_b.mp4","ours":"media/consistency-bakery_cafe_t29_v03-ours_self.mp4","originalPoster":"media/consistency-bakery_cafe_t29_v03-original_b.jpg","oursPoster":"media/consistency-bakery_cafe_t29_v03-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-garden_shed_t05","group":"self","scene":"garden_shed_t05","title":"10 · Garden Shed","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-garden_shed_t05-original_b.mp4","ours":"media/consistency-garden_shed_t05-ours_self.mp4","originalPoster":"media/consistency-garden_shed_t05-original_b.jpg","oursPoster":"media/consistency-garden_shed_t05-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-boiler_basement_t22_v01","group":"self","scene":"boiler_basement_t22_v01","title":"11 · Boiler Basement","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-boiler_basement_t22_v01-original_b.mp4","ours":"media/consistency-boiler_basement_t22_v01-ours_self.mp4","originalPoster":"media/consistency-boiler_basement_t22_v01-original_b.jpg","oursPoster":"media/consistency-boiler_basement_t22_v01-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"self-lighthouse_store_t21","group":"self","scene":"lighthouse_store_t21","title":"12 · Lighthouse Store","subtitle":"Self · No memory","category":"consistency","original":"media/consistency-lighthouse_store_t21-original_b.mp4","ours":"media/consistency-lighthouse_store_t21-ours_self.mp4","originalPoster":"media/consistency-lighthouse_store_t21-original_b.jpg","oursPoster":"media/consistency-lighthouse_store_t21-ours_self.jpg","keyTime":2.5,"observation":"Compare scene appearance and structure within the same segment","sceneType":"static"},{"id":"cross-a-factory_courtyard_t12_v02","group":"cross","scene":"factory_courtyard_t12_v02","sceneTitle":"01 · Factory Courtyard","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-factory_courtyard_t12_v02-original_a.mp4","ours":"media/consistency-factory_courtyard_t12_v02-ours_a.mp4","originalPoster":"media/consistency-factory_courtyard_t12_v02-original_a.jpg","oursPoster":"media/consistency-factory_courtyard_t12_v02-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-factory_courtyard_t12_v02","group":"cross","scene":"factory_courtyard_t12_v02","sceneTitle":"01 · Factory Courtyard","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-factory_courtyard_t12_v02-original_b.mp4","ours":"media/consistency-factory_courtyard_t12_v02-ours_cross.mp4","originalPoster":"media/consistency-factory_courtyard_t12_v02-original_b.jpg","oursPoster":"media/consistency-factory_courtyard_t12_v02-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"cross-a-courtyard_garden_t09","group":"cross","scene":"courtyard_garden_t09","sceneTitle":"02 · Courtyard Garden","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-courtyard_garden_t09-original_a.mp4","ours":"media/consistency-courtyard_garden_t09-ours_a.mp4","originalPoster":"media/consistency-courtyard_garden_t09-original_a.jpg","oursPoster":"media/consistency-courtyard_garden_t09-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-courtyard_garden_t09","group":"cross","scene":"courtyard_garden_t09","sceneTitle":"02 · Courtyard Garden","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-courtyard_garden_t09-original_b.mp4","ours":"media/consistency-courtyard_garden_t09-ours_cross.mp4","originalPoster":"media/consistency-courtyard_garden_t09-original_b.jpg","oursPoster":"media/consistency-courtyard_garden_t09-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"cross-a-auto_garage_t09_v04","group":"cross","scene":"auto_garage_t09_v04","sceneTitle":"03 · Auto Garage","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-auto_garage_t09_v04-original_a.mp4","ours":"media/consistency-auto_garage_t09_v04-ours_a.mp4","originalPoster":"media/consistency-auto_garage_t09_v04-original_a.jpg","oursPoster":"media/consistency-auto_garage_t09_v04-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-auto_garage_t09_v04","group":"cross","scene":"auto_garage_t09_v04","sceneTitle":"03 · Auto Garage","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-auto_garage_t09_v04-original_b.mp4","ours":"media/consistency-auto_garage_t09_v04-ours_cross.mp4","originalPoster":"media/consistency-auto_garage_t09_v04-original_b.jpg","oursPoster":"media/consistency-auto_garage_t09_v04-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"cross-a-street_cafe_square_t10_v02","group":"cross","scene":"street_cafe_square_t10_v02","sceneTitle":"04 · Street Cafe Square","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-street_cafe_square_t10_v02-original_a.mp4","ours":"media/consistency-street_cafe_square_t10_v02-ours_a.mp4","originalPoster":"media/consistency-street_cafe_square_t10_v02-original_a.jpg","oursPoster":"media/consistency-street_cafe_square_t10_v02-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-street_cafe_square_t10_v02","group":"cross","scene":"street_cafe_square_t10_v02","sceneTitle":"04 · Street Cafe Square","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-street_cafe_square_t10_v02-original_b.mp4","ours":"media/consistency-street_cafe_square_t10_v02-ours_cross.mp4","originalPoster":"media/consistency-street_cafe_square_t10_v02-original_b.jpg","oursPoster":"media/consistency-street_cafe_square_t10_v02-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"cross-a-street_t02_v04","group":"cross","scene":"street_t02_v04","sceneTitle":"05 · Street","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-street_t02_v04-original_a.mp4","ours":"media/consistency-street_t02_v04-ours_a.mp4","originalPoster":"media/consistency-street_t02_v04-original_a.jpg","oursPoster":"media/consistency-street_t02_v04-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-street_t02_v04","group":"cross","scene":"street_t02_v04","sceneTitle":"05 · Street","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-street_t02_v04-original_b.mp4","ours":"media/consistency-street_t02_v04-ours_cross.mp4","originalPoster":"media/consistency-street_t02_v04-original_b.jpg","oursPoster":"media/consistency-street_t02_v04-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"cross-a-military_depot_t22_v05","group":"cross","scene":"military_depot_t22_v05","sceneTitle":"06 · Military Depot","route":"A","title":"Route A","subtitle":"Reference · A_self","category":"consistency","original":"media/consistency-military_depot_t22_v05-original_a.mp4","ours":"media/consistency-military_depot_t22_v05-ours_a.mp4","originalPoster":"media/consistency-military_depot_t22_v05-original_a.jpg","oursPoster":"media/consistency-military_depot_t22_v05-ours_a.jpg","keyTime":2.5,"observation":"Route A provides the scene reference","sceneType":"static"},{"id":"cross-b-military_depot_t22_v05","group":"cross","scene":"military_depot_t22_v05","sceneTitle":"06 · Military Depot","route":"B","title":"Route B","subtitle":"Result · Original B_self / Ours B_cross","category":"consistency","original":"media/consistency-military_depot_t22_v05-original_b.mp4","ours":"media/consistency-military_depot_t22_v05-ours_cross.mp4","originalPoster":"media/consistency-military_depot_t22_v05-original_b.jpg","oursPoster":"media/consistency-military_depot_t22_v05-ours_cross.jpg","keyTime":2.5,"observation":"Compare with Route A and inspect continuity within Route B","sceneType":"static"},{"id":"self-dynamic-vintage_suitcase__apartment_bedroom_t07","category":"consistency","group":"self","sceneType":"dynamic","scene":"vintage_suitcase__apartment_bedroom_t07","title":"Suitcase · Bedroom","sceneTitle":"01 · Suitcase · Bedroom","original":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-B_self.mp4","ours":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-B_self.mp4","originalPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-B_self.jpg","oursPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-vintage_suitcase__apartment_bedroom_t07","category":"consistency","group":"cross","sceneType":"dynamic","scene":"vintage_suitcase__apartment_bedroom_t07","title":"Route A","sceneTitle":"01 · Suitcase · Bedroom","original":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-A_self.mp4","ours":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-A_self.mp4","originalPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-A_self.jpg","oursPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-vintage_suitcase__apartment_bedroom_t07","category":"consistency","group":"cross","sceneType":"dynamic","scene":"vintage_suitcase__apartment_bedroom_t07","title":"Route B","sceneTitle":"01 · Suitcase · Bedroom","original":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-B_self.mp4","ours":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-B_cross.mp4","originalPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-original-B_self.jpg","oursPoster":"media/dynamic-vintage_suitcase__apartment_bedroom_t07-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-wooden_military_crate__military_depot_t02","category":"consistency","group":"self","sceneType":"dynamic","scene":"wooden_military_crate__military_depot_t02","title":"Wooden crate · Military depot","sceneTitle":"02 · Wooden crate · Military depot","original":"media/dynamic-wooden_military_crate__military_depot_t02-original-B_self.mp4","ours":"media/dynamic-wooden_military_crate__military_depot_t02-ours-B_self.mp4","originalPoster":"media/dynamic-wooden_military_crate__military_depot_t02-original-B_self.jpg","oursPoster":"media/dynamic-wooden_military_crate__military_depot_t02-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-wooden_military_crate__military_depot_t02","category":"consistency","group":"cross","sceneType":"dynamic","scene":"wooden_military_crate__military_depot_t02","title":"Route A","sceneTitle":"02 · Wooden crate · Military depot","original":"media/dynamic-wooden_military_crate__military_depot_t02-original-A_self.mp4","ours":"media/dynamic-wooden_military_crate__military_depot_t02-ours-A_self.mp4","originalPoster":"media/dynamic-wooden_military_crate__military_depot_t02-original-A_self.jpg","oursPoster":"media/dynamic-wooden_military_crate__military_depot_t02-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-wooden_military_crate__military_depot_t02","category":"consistency","group":"cross","sceneType":"dynamic","scene":"wooden_military_crate__military_depot_t02","title":"Route B","sceneTitle":"02 · Wooden crate · Military depot","original":"media/dynamic-wooden_military_crate__military_depot_t02-original-B_self.mp4","ours":"media/dynamic-wooden_military_crate__military_depot_t02-ours-B_cross.mp4","originalPoster":"media/dynamic-wooden_military_crate__military_depot_t02-original-B_self.jpg","oursPoster":"media/dynamic-wooden_military_crate__military_depot_t02-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-metal_tool_chest__auto_garage_t12","category":"consistency","group":"self","sceneType":"dynamic","scene":"metal_tool_chest__auto_garage_t12","title":"Tool chest · Auto garage","sceneTitle":"03 · Tool chest · Auto garage","original":"media/dynamic-metal_tool_chest__auto_garage_t12-original-B_self.mp4","ours":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-B_self.mp4","originalPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-original-B_self.jpg","oursPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-metal_tool_chest__auto_garage_t12","category":"consistency","group":"cross","sceneType":"dynamic","scene":"metal_tool_chest__auto_garage_t12","title":"Route A","sceneTitle":"03 · Tool chest · Auto garage","original":"media/dynamic-metal_tool_chest__auto_garage_t12-original-A_self.mp4","ours":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-A_self.mp4","originalPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-original-A_self.jpg","oursPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-metal_tool_chest__auto_garage_t12","category":"consistency","group":"cross","sceneType":"dynamic","scene":"metal_tool_chest__auto_garage_t12","title":"Route B","sceneTitle":"03 · Tool chest · Auto garage","original":"media/dynamic-metal_tool_chest__auto_garage_t12-original-B_self.mp4","ours":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-B_cross.mp4","originalPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-original-B_self.jpg","oursPoster":"media/dynamic-metal_tool_chest__auto_garage_t12-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-metal_office_desk__electrical_room_t08","category":"consistency","group":"self","sceneType":"dynamic","scene":"metal_office_desk__electrical_room_t08","title":"Desk drawers · Electrical room","sceneTitle":"04 · Desk drawers · Electrical room","original":"media/dynamic-metal_office_desk__electrical_room_t08-original-B_self.mp4","ours":"media/dynamic-metal_office_desk__electrical_room_t08-ours-B_self.mp4","originalPoster":"media/dynamic-metal_office_desk__electrical_room_t08-original-B_self.jpg","oursPoster":"media/dynamic-metal_office_desk__electrical_room_t08-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-metal_office_desk__electrical_room_t08","category":"consistency","group":"cross","sceneType":"dynamic","scene":"metal_office_desk__electrical_room_t08","title":"Route A","sceneTitle":"04 · Desk drawers · Electrical room","original":"media/dynamic-metal_office_desk__electrical_room_t08-original-A_self.mp4","ours":"media/dynamic-metal_office_desk__electrical_room_t08-ours-A_self.mp4","originalPoster":"media/dynamic-metal_office_desk__electrical_room_t08-original-A_self.jpg","oursPoster":"media/dynamic-metal_office_desk__electrical_room_t08-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-metal_office_desk__electrical_room_t08","category":"consistency","group":"cross","sceneType":"dynamic","scene":"metal_office_desk__electrical_room_t08","title":"Route B","sceneTitle":"04 · Desk drawers · Electrical room","original":"media/dynamic-metal_office_desk__electrical_room_t08-original-B_self.mp4","ours":"media/dynamic-metal_office_desk__electrical_room_t08-ours-B_cross.mp4","originalPoster":"media/dynamic-metal_office_desk__electrical_room_t08-original-B_self.jpg","oursPoster":"media/dynamic-metal_office_desk__electrical_room_t08-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-painted_wooden_cabinet_02__classroom_t19","category":"consistency","group":"self","sceneType":"dynamic","scene":"painted_wooden_cabinet_02__classroom_t19","title":"Cabinet · Classroom","sceneTitle":"05 · Cabinet · Classroom","original":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-B_self.mp4","ours":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-B_self.mp4","originalPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-B_self.jpg","oursPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-painted_wooden_cabinet_02__classroom_t19","category":"consistency","group":"cross","sceneType":"dynamic","scene":"painted_wooden_cabinet_02__classroom_t19","title":"Route A","sceneTitle":"05 · Cabinet · Classroom","original":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-A_self.mp4","ours":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-A_self.mp4","originalPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-A_self.jpg","oursPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-painted_wooden_cabinet_02__classroom_t19","category":"consistency","group":"cross","sceneType":"dynamic","scene":"painted_wooden_cabinet_02__classroom_t19","title":"Route B","sceneTitle":"05 · Cabinet · Classroom","original":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-B_self.mp4","ours":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-B_cross.mp4","originalPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-original-B_self.jpg","oursPoster":"media/dynamic-painted_wooden_cabinet_02__classroom_t19-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-electric_stove__home_kitchen_dining_t07","category":"consistency","group":"self","sceneType":"dynamic","scene":"electric_stove__home_kitchen_dining_t07","title":"Oven · Kitchen","sceneTitle":"06 · Oven · Kitchen","original":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-B_self.mp4","ours":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-B_self.mp4","originalPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-B_self.jpg","oursPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-B_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes"},{"id":"cross-a-dynamic-electric_stove__home_kitchen_dining_t07","category":"consistency","group":"cross","sceneType":"dynamic","scene":"electric_stove__home_kitchen_dining_t07","title":"Route A","sceneTitle":"06 · Oven · Kitchen","original":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-A_self.mp4","ours":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-A_self.mp4","originalPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-A_self.jpg","oursPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-A_self.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"A"},{"id":"cross-b-dynamic-electric_stove__home_kitchen_dining_t07","category":"consistency","group":"cross","sceneType":"dynamic","scene":"electric_stove__home_kitchen_dining_t07","title":"Route B","sceneTitle":"06 · Oven · Kitchen","original":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-B_self.mp4","ours":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-B_cross.mp4","originalPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-original-B_self.jpg","oursPoster":"media/dynamic-electric_stove__home_kitchen_dining_t07-ours-B_cross.jpg","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object opens and closes","route":"B"},{"id":"self-dynamic-vintage_cabinet_01__antique_shop_t29","category":"consistency","group":"self","sceneType":"dynamic","scene":"vintage_cabinet_01__antique_shop_t29","title":"Display cabinet · Antique shop","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-vintage_cabinet_01__antique_shop_t29-original-B_self.mp4","originalPoster":"media/dynamic-vintage_cabinet_01__antique_shop_t29-original-B_self.jpg","ours":"media/dynamic-vintage_cabinet_01__antique_shop_t29-ours-B_self.mp4","oursPoster":"media/dynamic-vintage_cabinet_01__antique_shop_t29-ours-B_self.jpg"},{"id":"self-dynamic-vintage_cabinet_01__attic_storage_t27","category":"consistency","group":"self","sceneType":"dynamic","scene":"vintage_cabinet_01__attic_storage_t27","title":"Display cabinet · Attic","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-vintage_cabinet_01__attic_storage_t27-original-B_self.mp4","originalPoster":"media/dynamic-vintage_cabinet_01__attic_storage_t27-original-B_self.jpg","ours":"media/dynamic-vintage_cabinet_01__attic_storage_t27-ours-B_self.mp4","oursPoster":"media/dynamic-vintage_cabinet_01__attic_storage_t27-ours-B_self.jpg"},{"id":"self-dynamic-wooden_military_crate__military_depot_t12","category":"consistency","group":"self","sceneType":"dynamic","scene":"wooden_military_crate__military_depot_t12","title":"Wooden crate · Storage depot","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-wooden_military_crate__military_depot_t12-original-B_self.mp4","originalPoster":"media/dynamic-wooden_military_crate__military_depot_t12-original-B_self.jpg","ours":"media/dynamic-wooden_military_crate__military_depot_t12-ours-B_self.mp4","oursPoster":"media/dynamic-wooden_military_crate__military_depot_t12-ours-B_self.jpg"},{"id":"self-dynamic-desk_lamp_arm_01__clinic_waiting_t12","category":"consistency","group":"self","sceneType":"dynamic","scene":"desk_lamp_arm_01__clinic_waiting_t12","title":"Articulated lamp · Clinic","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-desk_lamp_arm_01__clinic_waiting_t12-original-B_self.mp4","originalPoster":"media/dynamic-desk_lamp_arm_01__clinic_waiting_t12-original-B_self.jpg","ours":"media/dynamic-desk_lamp_arm_01__clinic_waiting_t12-ours-B_self.mp4","oursPoster":"media/dynamic-desk_lamp_arm_01__clinic_waiting_t12-ours-B_self.jpg"},{"id":"self-dynamic-painted_wooden_cabinet_02__science_lab_t28","category":"consistency","group":"self","sceneType":"dynamic","scene":"painted_wooden_cabinet_02__science_lab_t28","title":"Drawer cabinet · Science lab","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-painted_wooden_cabinet_02__science_lab_t28-original-B_self.mp4","originalPoster":"media/dynamic-painted_wooden_cabinet_02__science_lab_t28-original-B_self.jpg","ours":"media/dynamic-painted_wooden_cabinet_02__science_lab_t28-ours-B_self.mp4","oursPoster":"media/dynamic-painted_wooden_cabinet_02__science_lab_t28-ours-B_self.jpg"},{"id":"self-dynamic-vintage_suitcase__dance_studio_t30","category":"consistency","group":"self","sceneType":"dynamic","scene":"vintage_suitcase__dance_studio_t30","title":"Suitcase · Dance studio","keyTime":2.5,"keyFrame":40,"observation":"Compare appearance and structure as the object moves","original":"media/dynamic-vintage_suitcase__dance_studio_t30-original-B_self.mp4","originalPoster":"media/dynamic-vintage_suitcase__dance_studio_t30-original-B_self.jpg","ours":"media/dynamic-vintage_suitcase__dance_studio_t30-ours-B_self.mp4","oursPoster":"media/dynamic-vintage_suitcase__dance_studio_t30-ours-B_self.jpg"}];
+for (const grid of document.querySelectorAll('#consistency-curated [data-group]')) {
+  const { group, scene } = grid.dataset;
+  renderCases(grid, consistencyCases.filter(item => item.group === group && item.sceneType === scene));
+}
+for (const grid of document.querySelectorAll('#gallery [data-category]')) {
+  const { category, group } = grid.dataset;
+  renderCases(grid, entries.filter(item => item.category === category && (!group || item.group === group)));
+}
+</script><script src="worldgpt.js"></script>
+</body></html>

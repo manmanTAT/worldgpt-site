@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>WorldGPT</title>
+  <defs>
+    <clipPath id="cube">
+      <path d="M32 2 60 17V47L32 62 4 47V17Z"/>
+    </clipPath>
+    <linearGradient id="wood" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#e3cea1"/>
+      <stop offset=".72" stop-color="#aa7548"/>
+      <stop offset="1" stop-color="#805336"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#cube)">
+    <path fill="#b6c5bd" d="M0 0H64V64H0Z"/>
+    <path fill="#f1f3e9" d="M4 17 32 2 60 17 32 32Z"/>
+    <path fill="#78948a" d="M32 32 60 17V47L32 62Z"/>
+    <path fill="url(#wood)" d="M49 0H64V64H15Z"/>
+    <path stroke="#68452e" stroke-width="2" opacity=".65" d="m32 33 30-16M25 47l37-20M18 61l44-24"/>
+    <path stroke="#365045" stroke-width="7" d="M49 0 15 64"/>
+    <path stroke="#faf8ef" stroke-width="4" d="M49 0 15 64"/>
+  </g>
+  <path fill="none" stroke="#354f45" stroke-width="2" stroke-linejoin="round" d="M32 2 60 17V47L32 62 4 47V17Z"/>
+</svg>
