@@ -535,6 +535,60 @@ h1, h2, h3 { text-wrap: balance; }
 .case-card .controls .play:hover { background: #254936; }
 .case-card .status { margin: 0; padding: 0 11px 9px; }
 
+/* Two cropped visits fit the video viewport. The original wipe spans both stills. */
+.compare.show-revisit-keyframes > video,
+.compare.show-revisit-keyframes > .label { visibility: hidden; }
+.revisit-keyframes {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: #1b2521;
+  pointer-events: none;
+}
+.revisit-keyframes[hidden] { display: none; }
+.revisit-strip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.revisit-strip.ours { clip-path: inset(0 0 0 var(--split)); }
+.revisit-crop { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.revisit-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.revisit-annotations .revisit-crop:first-child { box-shadow: inset -1px 0 #ecf4edaa; }
+.revisit-caption {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: #14201bed;
+  color: #fff;
+  font-size: clamp(.59rem, 2.8cqi, .72rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.revisit-target {
+  position: absolute;
+  border: 2px solid #ffd56a;
+  box-shadow: 0 0 2px #18232d;
+}
+.case-card .revisit-strip .label {
+  top: auto;
+  bottom: 5px;
+  padding: 1px 4px;
+  font-size: .58rem;
+  text-transform: uppercase;
+}
+.case-card .timeline:disabled { opacity: .38; cursor: default; }
+.case-card .controls .revisit-button[aria-pressed="true"] {
+  border-color: #315f49;
+  background: #e3efe4;
+  color: #254936;
+}
+
 @media (max-width: 740px) {
   .research-hero, .research-heading, .statistics-grid { grid-template-columns: minmax(0, 1fr); }
   .case-heading { margin-bottom: 17px; }
